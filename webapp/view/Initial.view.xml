@@ -1,0 +1,61 @@
+<mvc:View controllerName="slcm.entergrade.controller.Initial"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m" xmlns:unified="sap.ui.unified" xmlns:tnt="sap.tnt">
+  <tnt:ToolPage id="ToolpageID" >
+<tnt:header >
+<tnt:ToolHeader class="HeaderCssTt" height="4.25rem">
+<!-- <Button icon="sap-icon://menu2" press="onSideNavButtonPress"></Button> -->
+<Image  height="1.5rem"
+					class="sapUiSmallMarginBegin" src="./Images/sapCompanyLogo.png" press="welcome" activeSrc=""></Image>
+	<Title level="H1" text="Enter Grades" wrapping="false" id="productName">
+					<layoutData>
+						<OverflowToolbarLayoutData priority="Disappear"/>
+					</layoutData>
+				</Title>
+				  <IconTabHeader
+                selectedKey="{NavigationM>/selectedKey}"
+                items="{NavigationM>/navigation}"
+                select=".onItemSelect"
+                mode="Inline"
+                backgroundDesign="Transparent">
+
+                <items>
+                    <IconTabFilter
+                        icon="{NavigationM>icon}"
+                        text="{NavigationM>title}"
+                        key="{NavigationM>key}"/>
+                </items>
+
+            </IconTabHeader>
+</tnt:ToolHeader>
+</tnt:header>
+	<!-- <tnt:subHeader>
+			<tnt:ToolHeader >
+				<IconTabHeader
+						selectedKey="{NavigationM>/selectedKey}"
+						items="{NavigationM>/navigation}"
+						select=".onItemSelect"
+						mode="Inline">
+					<layoutData>
+						<OverflowToolbarLayoutData priority="NeverOverflow" shrinkable="true" />
+					</layoutData>
+					<items>
+						<IconTabFilter
+								items=""
+								icon="{NavigationM>icon}"
+								text="{NavigationM>title}"
+								key="{NavigationM>key}"
+								interactionMode="SelectLeavesOnly">
+							
+						</IconTabFilter>
+					</items>
+				</IconTabHeader>
+			</tnt:ToolHeader>
+		</tnt:subHeader> -->
+
+<tnt:mainContents>
+<App id="MainApp"></App>
+</tnt:mainContents>
+
+</tnt:ToolPage>
+</mvc:View>

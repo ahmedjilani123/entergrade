@@ -1,0 +1,18 @@
+/* Enter your custom styles here */
+.MainHeader {
+    background-color: #1B2F6E !important;
+    border-bottom: 1px solid #142354 !important;
+}
+
+.MainHeader .sapMTitle {
+    color: #FFFFFF !important;
+}
+
+.MainHeader .sapMBtn .sapMBtnIcon,
+.MainHeader .sapMBtn .sapMBtnContent {
+    color: #FFFFFF !important;
+}
+
+.MainHeader .sapUiIcon {
+    color: #FFFFFF !important;
+}

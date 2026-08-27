@@ -1,0 +1,168 @@
+<mvc:View xmlns:unified="sap.ui.unified" xmlns:tnt="sap.tnt"
+		controllerName="slcm.entergrade.controller.Approvegrade"	height="100%"
+		xmlns:mvc="sap.ui.core.mvc"
+		xmlns:core="sap.ui.core"
+		xmlns="sap.m"
+		xmlns:f="sap.f"
+		xmlns:fb="sap.ui.comp.filterbar"
+		xmlns:svm="sap.ui.comp.smartvariants">
+		<f:DynamicPage id="ApproveGradeID" showFooter="true" headerPinned="true" >
+			<f:header>
+				<f:DynamicPageHeader pinnable="false">
+					<f:content>
+						<fb:FilterBar id="filterbar1" basicSearch="" persistencyKey="myPersKey" useToolbar="false" search=".onSearch" filterChange=".onFilterChange" afterVariantLoad=".onAfterVariantLoad">
+							<fb:filterGroupItems>
+								<fb:FilterGroupItem name="Academic Year" label="Academic Year" groupName="Group1" visibleInFilterBar="true">
+									<fb:control>
+											<Select forceSelection="false">
+                                        <core:Item text="2023-24"></core:Item>
+                                        <core:Item text="2024-25"></core:Item>
+                                        <core:Item text="2026-27"></core:Item>
+                                        </Select>
+									</fb:control>
+								</fb:FilterGroupItem>
+								<fb:FilterGroupItem name="Academic Session" label="Academic Session" groupName="Group1" visibleInFilterBar="true">
+									<fb:control>
+									<Select forceSelection="false">
+		   <core:Item key="Term1" text="Term 1"/>
+    <core:Item key="Term2" text="Term 2"/>
+    <core:Item key="Term3" text="Term 3"/>
+    <core:Item key="Term4" text="Term 4"/>
+    <core:Item key="Term5" text="Term 5"/>
+    <core:Item key="Term6" text="Term 6"/>
+
+    
+		</Select>
+									</fb:control>
+								</fb:FilterGroupItem>
+								<fb:FilterGroupItem name="Module" label="Module" groupName="Group1" visibleInFilterBar="true">
+									<fb:control>
+								<Select forceSelection="false">
+	
+<core:Item text="Module 1"></core:Item>
+<core:Item text="Module 2"></core:Item>
+<core:Item text="Module 3"></core:Item>
+      
+    
+		</Select>
+									</fb:control>
+								</fb:FilterGroupItem>
+                                <fb:FilterGroupItem name="Evaluation Component" label="Evaluation Component" groupName="Group1" visibleInFilterBar="true">
+									<fb:control>
+									<Select forceSelection="false">
+	
+<core:Item text="Quiz - 1"></core:Item>
+<core:Item text="Quiz - 2"></core:Item>
+<core:Item text="Quiz - 3"></core:Item>
+		</Select>
+									</fb:control>
+								</fb:FilterGroupItem>
+							</fb:filterGroupItems>
+						</fb:FilterBar>
+					</f:content>
+				</f:DynamicPageHeader>
+			</f:header>
+			<f:content>
+			<Table itemPress="ViewDetailTranHandler" backgroundDesign="Solid">
+			    <headerToolbar>
+        <OverflowToolbar design="Solid">
+
+            <Title
+                text="Student Approve Grade Quites"
+                level="H2"/>
+
+            <ToolbarSpacer/>
+
+            <!-- Search -->
+            <SearchField
+                id="studentSearch1" 
+                width="16rem" 
+                placeholder="Search student..."
+                liveChange=".onStudentSearch"/>
+				
+  <unified:FileUploader placeholder="Upload a file" buttonText="Upload" buttonOnly="true"></unified:FileUploader>
+
+            <!-- Export -->
+            <Button
+                text="Export"
+                icon="sap-icon://excel-attachment"
+                type="Transparent"
+                tooltip="Export grades to Excel"
+                press=".onExportExcel"/>
+
+        
+        </OverflowToolbar>
+    </headerToolbar>
+  <items>
+  <ColumnListItem type="Active" >
+  <cells>
+  	<ObjectIdentifier 
+						title="500012387"
+					/>
+  	<ObjectIdentifier 
+						title="Shriya Bhatt"
+					/>
+<Text text="A"/>
+<Text text="B"/>
+<Text text="A+"/>
+  </cells>
+  </ColumnListItem>
+  </items>
+  <columns>
+  <Column hAlign="Center" width="12rem">
+  <header>
+  <Label text="Student Roll no."></Label>
+  </header>
+  </Column>
+    <Column hAlign="Center">
+  <header>
+  <Label text="Student Name"></Label>
+  </header>
+  </Column>
+    <Column hAlign="Center">
+  <header>
+  <Label text="Quiz-1"></Label>
+  </header>
+  </Column>
+   <Column hAlign="Center">
+  <header>
+  <Label text="Quiz-2"></Label>
+  </header>
+  </Column>
+    <Column hAlign="Center">
+  <header>
+  <Label text="Quiz-3"></Label>
+  </header>
+  </Column>
+  </columns>
+  </Table>
+			</f:content>
+			  <f:footer>
+
+            <OverflowToolbar class="EnterGradeFooter">
+
+                <!-- <Button
+                    text="Save Draft"
+                    icon="sap-icon://save"
+                    type="Default"
+                    press=".onSaveDraft"/> -->
+
+                <ToolbarSpacer/>
+
+                <!-- <Button
+                    text="Cancel"
+                    type="Transparent"
+                    press=".onCancel"/> -->
+
+                <Button
+                    text="Submit"
+                    icon="sap-icon://navigation-right-arrow"
+                    iconFirst="false"
+                    type="Emphasized"
+                    press=".onReviewSubmit"/>
+
+            </OverflowToolbar>
+
+        </f:footer>
+		</f:DynamicPage>
+</mvc:View>

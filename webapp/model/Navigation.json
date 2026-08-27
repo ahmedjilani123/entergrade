@@ -1,0 +1,15 @@
+{
+	"selectedKey": "RouteInitial",
+	"navigation": [
+		{
+			"title": "Enter Grades",
+			"icon": "sap-icon://home",
+			"key": "RouteInitial"
+		},
+		{
+			"title": "Approve Grades",
+			"icon": "sap-icon://internet-browser",
+			"key": "ApproveGrade"
+		}
+    ]
+}

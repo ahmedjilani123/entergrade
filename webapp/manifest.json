@@ -1,0 +1,134 @@
+{
+  "_version": "1.86.0",
+  "sap.app": {
+    "id": "slcm.entergrade",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.31.1",
+      "toolsId": "9d6a54bd-3b47-42fd-b434-1f19bcc9d1e3"
+    },
+    "dataSources": {
+      "NavigationData":{
+        "uri": "./model/Navigation.json",
+        "type": "JSON"
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.151.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "slcm.entergrade.i18n.i18n"
+        }
+      },
+      "NavigationM":{
+        "type": "sap.ui.model.json.JSONModel",
+        "dataSource": "NavigationData"
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "slcm.entergrade.view",
+        "async": true,
+        "viewPath": "slcm.entergrade.view"
+      },
+      "routes": [
+        {
+          "name": "RouteInitial",
+          "pattern": ":?query:",
+          "target": [
+            "TargetDashboard",
+            "TargetInitial"
+          ]
+        },
+         {
+          "name": "ApproveGrade",
+          "pattern": "approvegrade",
+          "target": [
+            "TargetDashboard",
+            "TargetApproveGrade"
+          ]
+        }
+      ],
+      "targets": {
+         "TargetDashboard": {
+          "id": "ToolpageID",
+          "transition": "show",
+          "name": "Initial"
+        },
+         "TargetInitial": {
+          "id": "EntermarkID",
+          "parent": "TargetDashboard",
+          "controlId": "MainApp",
+          "controlAggregation": "pages",
+          "transition": "show",
+          "name": "Section.Entermark"
+        },
+         "TargetApproveGrade": {
+          "id": "ApproveGradeID",
+          "parent": "TargetDashboard",
+          "controlId": "MainApp",
+          "controlAggregation": "pages",
+          "transition": "show",
+          "name": "Section.Approvegrade"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "slcm.entergrade.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}
